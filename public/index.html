@@ -89,7 +89,7 @@ h1{font-family:var(--cond);font-weight:700;font-size:32px;line-height:1.05;margi
 .node.leaf .detail .src{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);display:block;margin-bottom:6px}
 .node.leaf .detail .hil{border-left:3px solid var(--here);padding:4px 8px;margin:6px 0 8px;font-size:12.5px;color:var(--ink-2);background:var(--bg)}
 .node.leaf .detail .hil b{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);margin-bottom:2px}
-.node.leaf .detail .hil a{font-size:11px}
+.node.leaf .detail .hil .ht{display:block;font-size:11px;color:var(--ink-3);margin-top:4px}
 .consensus{font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--done-ink);margin-left:4px}
 .node.leaf{max-width:380px}
 /* ---- the tree ---- */
@@ -258,7 +258,7 @@ const VOICES=[
  {id:"sinegal",n:"Jim Sinegal",co:"Costco",cap:"$400B+",c:"#e31837",src:"Interviews; Costco practice"},
  {id:"xu",n:"Tony Xu",co:"DoorDash",cap:"$80B+",c:"#ff3008",src:"Interviews; S-1 letter"}
 ];
-// th = theme id; ph = phase where it kicks in; v = voices; hil = Hil's own take (from her X articles) with link key
+// th = theme id; ph = phase where it kicks in; v = voices; hil = Hil's own take
 const THEMES=[
  {id:"mission",name:"Mission & vision"},
  {id:"customer",name:"Customer obsession"},
@@ -279,11 +279,11 @@ const GROUPS=[
  {id:"execution",name:"Execution",themes:["distribution","team","decisions","cadence"]}
 ];
 const HIL={
- pincus:{t:"Proven, Better, New — from a restaurant back office",u:"https://x.com/hiltinguo/article/2093821104536093133"},
- ghodsi:{t:"What Ali Ghodsi taught me about turning deep tech into inevitability",u:"https://x.com/hiltinguo/article/2091611851180441720"},
- moat:{t:"Your Moat and Your Marketing Are the Same Asset",u:"https://x.com/hiltinguo/article/2088444041796972912"},
- inbound:{t:"The Last Days of INBOUND",u:"https://x.com/hiltinguo/article/2086544983017037885"},
- finance:{t:"Takeaways — AI in Finance and Legal",u:"https://x.com/hiltinguo/article/2084156912288018684"}
+ pincus:{t:"Proven, Better, New — from a restaurant back office"},
+ ghodsi:{t:"What Ali Ghodsi taught me about turning deep tech into inevitability"},
+ moat:{t:"Your Moat and Your Marketing Are the Same Asset"},
+ inbound:{t:"The Last Days of INBOUND"},
+ finance:{t:"Takeaways — AI in Finance and Legal"}
 };
 const L=[
 // ---------- Mission & vision ----------
@@ -429,14 +429,14 @@ const ZH_GROUPS={attitude:"态度",strategy:"战略",execution:"执行"};
 const ZH_VOICES={bezos:"杰夫·贝索斯",halligan:"布莱恩·哈利根",dharmesh:"达梅什·沙阿",jensen:"黄仁勋",jobs:"史蒂夫·乔布斯",benioff:"马克·贝尼奥夫",hastings:"里德·哈斯廷斯 & 马克·伦道夫",musk:"埃隆·马斯克",lutke:"托比·吕特克",chesky:"布莱恩·切斯基",yuan:"袁征",atlassian:"坎农-布鲁克斯 & 法夸尔",narang:"阿曼·纳朗",pincus:"马克·平卡斯",ghodsi:"阿里·戈德西",jack:"马云",wangxing:"王兴",zhangyong:"张勇",huang:"黄峥",leijun:"雷军",walton:"山姆·沃尔顿",sinegal:"吉姆·辛内加尔",xu:"徐迅 Tony Xu"};
 const ZH_UI={
  eyebrow:"主记忆 · 创始人智慧合集",h1:"创始人 CEO 手册",
- lede:"从 <b id=\"nVoices\"></b> 位从零创办过市值 100 亿美元以上上市公司的创始人 CEO（贝索斯、哈利根与沙阿、黄仁勋、乔布斯、贝尼奥夫、哈斯廷斯、吕特克、切斯基、纳朗、马云、王兴、张勇等）身上，提炼出 <b id=\"nLessons\"></b> 条经验，并附上 <a href=\"https://x.com/hiltinguo/articles\" target=\"_blank\" rel=\"noopener\">Hil 在 X 上的文章</a> 中已经付诸实践的部分。同样的递进树：阶段 → 态度 / 战略 / 执行 → 主题 → 经验。几位创始人说同一件事时，合并为一条、多个声音。",
+ lede:"从 <b id=\"nVoices\"></b> 位从零创办过市值 100 亿美元以上上市公司的创始人 CEO（贝索斯、哈利根与沙阿、黄仁勋、乔布斯、贝尼奥夫、哈斯廷斯、吕特克、切斯基、纳朗、马云、王兴、张勇等）身上，提炼出 <b id=\"nLessons\"></b> 条经验，并附上 Hil 已经付诸实践的部分。同样的递进树：阶段 → 态度 / 战略 / 执行 → 主题 → 经验。几位创始人说同一件事时，合并为一条、多个声音。",
  progress:"已成为我们的运营方式",saved:"上次保存",savedLocal:"保存在此浏览器",never:"从未",
  weAreAt:"我们处于",expand:"全部展开",collapse:"收起",here:"我们在这里",kickIn:"条从此阶段开始",lessons:"条经验",
  allVoices:"全部声音",voices:"个声音",voicesToggle:"位创始人 CEO",voicesHide:"收起创始人",
  mark:"标记为我们的运营方式",marked:"✓ 已是我们的运营方式",note:"给我们的备注…",source:"来源",hil:"Hil 的实践",
  modeNote:"个人副本 —— 你的 ✓、备注和阶段只保存在此浏览器。",
  unsaved:n=>`${n} 处未保存 —— 保存会为所有人发布新版本`,discard:"放弃",save:"保存到页面",
- footer:"每条经验均为对创始人观点的转述并注明来源；哈利根部分来自《Halliganisms》与 INBOUND 主题演讲；「Hil 的实践」引自 @hiltinguo 的 X 文章。姊妹页面：<a href=\"https://scaleup-ceo-playbook.onrender.com\" target=\"_blank\" rel=\"noopener\">Scaleup CEO Playbook</a>（仅哈利根）。由 Hiltin Guo / <a href=\"https://airiwheels.ai\" target=\"_blank\" rel=\"noopener\">AiriWheels.ai</a> 制作。",
+ footer:"每条经验均为对创始人观点的转述并注明来源；哈利根部分来自《Halliganisms》与 INBOUND 主题演讲。姊妹页面：<a href=\"https://scaleup-ceo-playbook.onrender.com\" target=\"_blank\" rel=\"noopener\">Scaleup CEO Playbook</a>（仅哈利根）。由 Hiltin Guo / <a href=\"https://airiwheels.ai\" target=\"_blank\" rel=\"noopener\">AiriWheels.ai</a> 制作。",
  oh:"办公时间",ohTitle:"机器人办公时间",ohIntro:"卡在某条经验上？向创始人的 AI 分身提问。目前 23 位创始人中只有布莱恩·哈利根在 Delphi 上有公开分身。",ohOpen:"打开办公时间 ↗",ohOthers:"其他创始人尚无公开分身 —— 我们会持续检查 Delphi Discover。",
  langBtn:"EN"
 };
@@ -554,14 +554,14 @@ const zh=()=>LANG==="zh";
 const T=k=>zh()?ZH_UI[k]:EN_UI[k];
 const EN_UI={
  eyebrow:"Master memory · consolidated founder wisdom",h1:"Founder-CEO Playbook",
- lede:'<b id="nLessons"></b> lessons consolidated from <b id="nVoices"></b> founder-CEOs who each built a public company worth more than $10B from scratch — Bezos, Halligan &amp; Shah, Jensen, Jobs, Benioff, Hastings, Lütke, Chesky, Narang, Jack Ma, Wang Xing, Zhang Yong and more — plus <a href="https://x.com/hiltinguo/articles" target="_blank" rel="noopener">Hil\'s own X articles</a> where she has already applied them. Same progressive tree: phase → attitude / strategy / execution → theme → lesson. Where several founders say the same thing, it\'s one lesson with several voices.',
+ lede:'<b id="nLessons"></b> lessons consolidated from <b id="nVoices"></b> founder-CEOs who each built a public company worth more than $10B from scratch — Bezos, Halligan &amp; Shah, Jensen, Jobs, Benioff, Hastings, Lütke, Chesky, Narang, Jack Ma, Wang Xing, Zhang Yong and more — plus Hil\'s own takes where she has already applied them. Same progressive tree: phase → attitude / strategy / execution → theme → lesson. Where several founders say the same thing, it\'s one lesson with several voices.',
  progress:"part of how we run",saved:"last saved",savedLocal:"saved in this browser",never:"never",
  weAreAt:"We are at",expand:"Expand all",collapse:"Collapse",here:"We are here",kickIn:"kick in",lessons:"lessons",
  allVoices:"All voices",voices:"voices",voicesToggle:"founder-CEOs",voicesHide:"Hide founders",
  mark:"Mark as part of how we run",marked:"✓ Part of how we run",note:"Note for us…",source:"Source",hil:"Hil\'s take",
  modeNote:"Personal copy — your ✓ marks, notes and phase are saved in this browser only.",
  unsaved:n=>`${n} unsaved change${n>1?"s":""} — saving publishes a new version for everyone`,discard:"Discard",save:"Save to page",
- footer:'Every lesson is a paraphrase attributed to its founder(s) with the source named; the Halligan material comes from <a href="https://www.linkedin.com/pulse/startup-founder-scaleup-ceos-journey-from-0-25billion-brian-halligan-e1f4e/" target="_blank" rel="noopener">Halliganisms</a> and the INBOUND keynotes; "Hil\'s take" lines are quoted from <a href="https://x.com/hiltinguo/articles" target="_blank" rel="noopener">@hiltinguo\'s X articles</a>. Companion to the <a href="https://scaleup-ceo-playbook.onrender.com" target="_blank" rel="noopener">Scaleup CEO Playbook</a> (Halligan only). Made by Hiltin Guo / <a href="https://airiwheels.ai" target="_blank" rel="noopener">AiriWheels.ai</a>.',
+ footer:'Every lesson is a paraphrase attributed to its founder(s) with the source named; the Halligan material comes from <a href="https://www.linkedin.com/pulse/startup-founder-scaleup-ceos-journey-from-0-25billion-brian-halligan-e1f4e/" target="_blank" rel="noopener">Halliganisms</a> and the INBOUND keynotes. Companion to the <a href="https://scaleup-ceo-playbook.onrender.com" target="_blank" rel="noopener">Scaleup CEO Playbook</a> (Halligan only). Made by Hiltin Guo / <a href="https://airiwheels.ai" target="_blank" rel="noopener">AiriWheels.ai</a>.',
  oh:"office hours",ohTitle:"Robot office hours",ohIntro:"Stuck on a lesson? Ask a founder\'s AI twin. Of the 23 founders here, only Brian Halligan has a public twin on Delphi so far.",ohOpen:"Open office hours ↗",ohOthers:"No public twin yet for the other founders — we re-check Delphi Discover periodically.",
  langBtn:"中文"
 };
@@ -642,7 +642,7 @@ function leafHTML(x){
   const v=get(x.id), open=openLeaves.has(x.id);
   const avs=x.v.map(id=>`<span class="av" style="background:${VMAP[id].c}" title="${esc(VMAP[id].n)}">${esc(initials(VMAP[id].n))}</span>`).join("");
   const vl=x.v.map(id=>`<span style="background:${VMAP[id].c}">${esc(VN(VMAP[id]))} · ${esc(VMAP[id].co)}</span>`).join("");
-  const hil=x.hil?`<div class="hil"><b>${T("hil")}</b>${LQ(x)?esc(LQ(x))+" ":""}<a href="${HIL[x.hil].u}" target="_blank" rel="noopener">${esc(HIL[x.hil].t)} ↗</a></div>`:"";
+  const hil=x.hil?`<div class="hil"><b>${T("hil")}</b>${LQ(x)?esc(LQ(x)):""}${HIL[x.hil]?`<span class="ht">${esc(HIL[x.hil].t)}</span>`:""}</div>`:"";
   return `<div class="branch"><div class="node leaf ${v.done?"done":""} ${v.note?"noted":""} ${open?"open":""}" data-id="${x.id}">
     <button data-act="leaf"><span class="chk">✓</span><span>${esc(LT(x))}${x.v.length>=3?'<span class="consensus">· '+x.v.length+' '+T("voices")+'</span>':""}</span><span class="avs">${avs}</span></button>
     <div class="detail"><p>${esc(LP(x))}</p><div class="vl">${vl}</div><span class="src">${T("source")}: ${esc(x.src)}</span>${hil}
